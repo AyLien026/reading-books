@@ -58,6 +58,8 @@ dialog{border:0;padding:0;border-radius:19px;max-width:560px;width:min(calc(100v
  .cover-slot .cover{width:100%;height:100%;max-height:none;object-fit:contain;display:block}.cover-slot.large{width:100px;height:160px;flex-basis:100px}.cover-slot.large .profile-cover{width:100%;height:100%;max-height:none;object-fit:contain;display:block}.cover-slot .cover-placeholder{padding:4px}
  #enrich-status:empty{display:none}#enrich-status{margin:0 0 12px}.btn:disabled{opacity:.55;cursor:default}
  @media(max-width:720px){.cover-slot.large{width:80px;height:128px;flex-basis:80px}}
+ .atlas-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.atlas-tabs .active{background:var(--olive-dark);color:white}.atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.atlas-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;min-width:0}.atlas-card h3{margin:0 0 8px}.atlas-card p{margin:8px 0}.atlas-card .profile-block{margin-bottom:8px}.atlas-card select{width:100%;margin-bottom:8px}.atlas-question{background:var(--soft);border-radius:10px;padding:12px;margin:12px 0;white-space:pre-wrap}.atlas-connections{display:grid;gap:12px;margin:12px 0}.atlas-recall textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);border-radius:9px;resize:vertical;font:inherit}.atlas-card .book-link{overflow-wrap:anywhere}.atlas-card .cover-slot{height:72px;width:46px;flex-basis:46px}.atlas-card .book-meta{margin-bottom:10px}.atlas-card .atlas-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.atlas-card .atlas-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750}
+ @media(max-width:720px){.atlas-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -66,13 +68,13 @@ dialog{border:0;padding:0;border-radius:19px;max-width:560px;width:min(calc(100v
 <nav class="nav-tabs" aria-label="Bereiche"><button class="btn" data-view="dashboard" aria-pressed="false">Übersicht</button><button class="btn" data-view="read" aria-pressed="true">Bibliothek</button><button class="btn" data-view="wish" aria-pressed="false">Leseliste</button><button class="btn" data-view="atlas" aria-pressed="false">Wissensatlas</button><button class="btn" data-view="quotes" aria-pressed="false">Zitate</button></nav>
 <section class="actions" id="library-actions" aria-label="Aktionen"><button class="btn primary" id="add-btn"><span class="icon">＋</span> Gelesenes Buch hinzufügen</button><button class="btn" id="import-top">Bücherliste importieren</button><button class="btn" id="enrich-books" title="Fehlende Cover und Ersterscheinungsjahre über Open Library ergänzen">Cover &amp; Buchjahre ergänzen</button></section>
 <section id="dashboard-panel" class="panel" hidden><h2>Mein Leseprofil</h2><div id="dashboard-content"></div></section>
-<section id="atlas-panel" class="panel" hidden><h2>Wissensatlas</h2><p class="subtle">Thematische Verknüpfungen gelesener Bücher. Automatische Stichwortvorschläge sind heuristisch, nicht KI-analysiert. Du kannst sie in jedem Buchprofil ändern.</p><div id="atlas-content"></div></section>
+<section id="atlas-panel" class="panel" hidden><h2>Wissensatlas</h2><p class="subtle">Gelesenes Wissen miteinander verbinden, Argumente vergleichen und aktiv wiederholen. Die redaktionellen Querverbindungen sind Interpretationen, keine Zitate.</p><div id="atlas-content"></div></section>
 <section id="quotes-panel" class="panel" hidden><h2>Mein Zitate-Archiv</h2><div id="quotes-content"></div></section>
 <div id="library-view" class="library-view"><p id="enrich-status" class="subtle" role="status" aria-live="polite"></p><div class="toolbar"><label class="search-wrap"><span class="hidden">Bücher suchen</span><input class="control" id="search" type="search" placeholder="Titel oder Autor suchen …" autocomplete="off" aria-label="Titel oder Autor suchen"></label><select class="control" id="filter" aria-label="Nach Kategorie filtern"><option value="">Alle Kategorien</option></select><select class="control" id="sort" aria-label="Bücher sortieren"><option value="original">Reihenfolge im Notizbuch</option><option value="title">Titel A–Z</option><option value="author">Autor A–Z</option><option value="newest">Neu hinzugefügt</option><option value="date">Lesedatum, neueste zuerst</option></select></div>
 <div class="summary"><span id="result-count" role="status" aria-live="polite">0 Bücher</span><span id="view-label">Gelesene Bücher</span></div>
 <div class="table-wrap"><table aria-label="Liste gelesener Bücher"><thead><tr><th style="width:50px">Nr.</th><th>Titel &amp; Autor</th><th>Kategorie</th><th>Gelesen am</th><th style="text-align:right">Aktionen</th></tr></thead><tbody id="book-rows"></tbody></table><div id="empty-state" class="empty hidden">Keine Bücher gefunden. Füge ein Buch hinzu oder importiere deine vorhandene JSON-Liste.</div></div>
 </div><details class="backup-details"><summary>Datensicherung &amp; Import</summary>
-<div class="action-group"><button class="btn" id="export-html" title="Aktuellen Stand in einer HTML-Datei sichern">HTML-Kopie</button><button class="btn" id="export-json">JSON-Backup</button><button class="btn" id="export-csv">CSV</button><button class="btn" id="import-btn">Import</button><button class="btn" id="keypoints-import">Kernaussagen ergänzen</button></div>
+<div class="action-group"><button class="btn" id="export-html" title="Aktuellen Stand in einer HTML-Datei sichern">HTML-Kopie</button><button class="btn" id="export-json">JSON-Backup</button><button class="btn" id="export-csv">CSV</button><button class="btn" id="import-btn">Import</button><button class="btn" id="keypoints-import">Kernaussagen &amp; Wissensverbindungen importieren</button></div>
 <div class="info"><span aria-hidden="true">ⓘ</span><div><strong>Wichtig:</strong> Deine Bücher werden lokal in diesem Browser gespeichert, nicht auf dem öffentlichen Server. Für andere Geräte oder zur Sicherung bitte ein JSON-Backup exportieren und dort importieren.</div></div></details>
 <details class="backup-details" id="cloud-section"><summary>Private Cloud-Speicherung (optional)</summary>
 <p class="subtle">Erfordert ein eigenes Supabase-Projekt und ein dort eingerichtetes Benutzerkonto. Synchronisation erfolgt bewusst per Knopfdruck. Deine Bücher bleiben zusätzlich auf diesem Gerät gespeichert.</p>
@@ -81,7 +83,7 @@ dialog{border:0;padding:0;border-radius:19px;max-width:560px;width:min(calc(100v
 <div class="action-group"><button type="button" class="btn" id="cloud-download" disabled>Cloud → dieses Gerät</button><button type="button" class="btn" id="cloud-upload" disabled>Dieses Gerät → Cloud</button><button type="button" class="btn" id="cloud-logout" disabled>Abmelden</button></div>
 <p id="cloud-status" class="subtle" role="status" aria-live="polite">Nicht verbunden. Deine Bibliothek bleibt lokal verfügbar.</p>
 </details><noscript><div class="info" style="margin-top:12px">Zum Hinzufügen, Suchen und Bearbeiten benötigst du einen Browser mit aktivem JavaScript.</div></noscript>
-<footer><span>Mein Lesearchiv · Version 3.2 · Wissensatlas</span><span>Lokale Speicherung · keine automatische Gerätesynchronisation</span></footer>
+<footer><span>Mein Lesearchiv · Version 3.3 · Wissensatlas</span><span>Lokale Speicherung · keine automatische Gerätesynchronisation</span></footer>
 </div>
 <dialog id="editor" aria-labelledby="modal-heading"><form id="book-form" class="modal-content"><div class="eyebrow">Mein Lesearchiv</div><h2 id="modal-heading" class="modal-title">Buch hinzufügen</h2><div class="form-grid"><div class="field wide"><label for="author">Autorin / Autor *</label><input id="author" maxlength="300" required autocomplete="off" placeholder="z. B. George Orwell"></div><div class="field wide"><label for="title">Buchtitel *</label><input id="title" maxlength="300" required autocomplete="off" placeholder="Titel eingeben oder Vorschlag auswählen"></div><div class="field wide"><div class="catalog-hint">Automatische Buchvorschläge · <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library</a></div><div id="catalog-status" role="status" aria-live="polite">Gib mindestens 3 Zeichen bei Autor oder Titel ein.</div><div id="catalog-results" class="catalog-results" aria-label="Buchvorschläge" hidden></div><div class="catalog-hint">Autor und Titel werden zur Suche an Open Library übertragen. Notizen und Lesedaten bleiben lokal. Manuelle Eingabe jederzeit möglich.</div></div><div class="field"><label for="category">Kategorie</label><select id="category"><option value="">Ohne Kategorie</option><option>Belletristik</option><option>Sachbuch &amp; Reportage</option><option>Biografie &amp; Erinnerungen</option></select></div><div class="field"><label for="date">Gelesen am (optional)</label><input id="date" type="date"></div><div class="field"><label for="status">Lesestatus</label><select id="status"><option value="read">Gelesen</option><option value="wish">Möchte ich lesen</option><option value="reading">Lese ich gerade</option></select></div>
 <div class="field"><label for="rating">Bewertung</label><select id="rating"><option value="0">Nicht bewertet</option><option value="1">1 ★</option><option value="2">2 ★★</option><option value="3">3 ★★★</option><option value="4">4 ★★★★</option><option value="5">5 ★★★★★</option></select></div>
@@ -102,7 +104,8 @@ const el=id=>document.getElementById(id);
 const getText=b=>[b.title,b.author,b.note,b.summary,b.keyPoints,b.quotes,b.isbn,...topicsFor(b)].filter(Boolean).join(' ').toLocaleLowerCase('de');
 const cleanTags=v=>[...new Map((Array.isArray(v)?v:String(v||'').split(/[,;\n]/)).map(x=>String(x).trim().slice(0,80)).filter(Boolean).map(x=>[x.toLocaleLowerCase('de'),x])).values()].slice(0,20);
 const numberField=(v,max)=>Number.isInteger(Number(v))&&Number(v)>0&&Number(v)<=max?Number(v):0;
-function extra(b){return {status:['read','wish','reading'].includes(b.status)?b.status:'read',rating:numberField(b.rating,5),year:numberField(b.year,2100),pages:numberField(b.pages,100000),isbn:String(b.isbn||'').slice(0,30),cover:numberField(b.cover,999999999),topics:cleanTags(b.topics),topicsSet:!!b.topicsSet||!!(b.topics&&b.topics.length),summary:String(b.summary||'').slice(0,6000),keyPoints:String(b.keyPoints||'').slice(0,6000),quotes:String(b.quotes||'').slice(0,6000)}}
+function cleanConnections(v){return (Array.isArray(v)?v:[]).filter(e=>e&&typeof e.title==='string'&&typeof e.author==='string'&&typeof e.insight==='string'&&e.insight.trim()).slice(0,40).map(e=>({title:e.title.slice(0,300),author:e.author.slice(0,300),authorAliases:Array.isArray(e.authorAliases)?e.authorAliases.filter(a=>typeof a==='string').slice(0,10).map(a=>a.slice(0,300)):[],theme:String(e.theme||'').slice(0,120),insight:e.insight.slice(0,2500),question:String(e.question||'').slice(0,1000)}))}
+function extra(b){return {status:['read','wish','reading'].includes(b.status)?b.status:'read',rating:numberField(b.rating,5),year:numberField(b.year,2100),pages:numberField(b.pages,100000),isbn:String(b.isbn||'').slice(0,30),cover:numberField(b.cover,999999999),topics:cleanTags(b.topics),topicsSet:!!b.topicsSet||!!(b.topics&&b.topics.length),summary:String(b.summary||'').slice(0,6000),keyPoints:String(b.keyPoints||'').slice(0,6000),connections:cleanConnections(b.connections),quotes:String(b.quotes||'').slice(0,6000)}}
 function suggestedTopics(b){
  const text=[b.title,b.summary,b.keyPoints,b.note].join(' ').toLocaleLowerCase('de');
  const rules=[
@@ -166,24 +169,28 @@ async function importKeyPoints(file){
  try{
  const raw=JSON.parse(await file.text());
  if(raw?.type!=='reading-books-keypoints-v1'||!Array.isArray(raw.entries)||raw.entries.length>10000)throw Error('Keine gültige Kernaussagen-Datei.');
- const entries=raw.entries.filter(e=>e&&typeof e.title==='string'&&typeof e.author==='string'&&typeof e.keyPoints==='string'&&e.keyPoints.trim());
- const updates=[];
+ const entries=raw.entries.filter(e=>e&&typeof e.title==='string'&&typeof e.author==='string');
+ const updates=[];let links=0,points=0;
  for(const b of books){
-   if(b.keyPoints.trim())continue;
    const found=entries.filter(e=>keypointMatches(b,e));
-   if(found.length===1)updates.push([b,found[0].keyPoints.slice(0,6000)]);
+   if(found.length!==1)continue;
+   const e=found[0],value=!b.keyPoints.trim()&&typeof e.keyPoints==='string'?e.keyPoints.trim().slice(0,6000):'';
+   const existing=cleanConnections(b.connections),incoming=cleanConnections(e.connections);
+   const known=new Set(existing.map(c=>keypointNorm(c.title)+'|'+keypointNorm(c.author)+'|'+keypointNorm(c.theme)));
+   const added=incoming.filter(c=>{const k=keypointNorm(c.title)+'|'+keypointNorm(c.author)+'|'+keypointNorm(c.theme);if(known.has(k))return false;known.add(k);return true});
+   if(value||added.length){updates.push({b,value,connections:[...existing,...added].slice(0,40)});if(value)points++;links+=added.length;}
  }
- if(!updates.length){alert('Keine fehlenden Kernaussagen für eindeutig passende Bücher gefunden.');return}
- if(!confirm(updates.length+' passende Buchprofile ergänzen? Bestehende Kernaussagen, Zusammenfassungen, Cover, Lesedaten und Notizen bleiben erhalten.'))return;
- for(const [b,value] of updates)b.keyPoints=value;
- persist();render();alert(updates.length+' Buchprofile ergänzt. Nicht passende Titel und bereits vorhandene Kernaussagen wurden nicht verändert.');
- }catch(e){alert('Kernaussagen konnten nicht importiert werden: '+e.message)}
+ if(!updates.length){alert('Keine neuen Kernaussagen oder Querverbindungen für passende Bücher gefunden.');return}
+ if(!confirm(points+' Kernaussagen-Felder und '+links+' Querverbindungen ergänzen? Vorhandene Angaben bleiben erhalten.'))return;
+ for(const u of updates){if(u.value)u.b.keyPoints=u.value;u.b.connections=u.connections}
+ persist();render();alert(points+' Buchprofile und '+links+' Querverbindungen ergänzt.');
+ }catch(e){alert('Import nicht möglich: '+e.message)}
 }
 el('keypoints-import').addEventListener('click',()=>el('keypoints-file').click());
 el('keypoints-file').addEventListener('change',async e=>{if(e.target.files?.[0])await importKeyPoints(e.target.files[0]);e.target.value=''});
 function safeImport(raw){if(Array.isArray(raw))return raw;if(raw&&Array.isArray(raw.books))return raw.books;throw Error('Die JSON-Datei enthält keine Bücherliste.');}
 async function importFile(file){try{const imported=safeImport(JSON.parse(await file.text()));if(imported.length>10000)throw Error('Zu viele Einträge für eine Datei.');const normalized=imported.filter(b=>b&&typeof b.title==='string'&&b.title.trim()&&typeof b.author==='string'&&b.author.trim()).map((b,i)=>({id:String(b.id||'import-'+i+'-'+Date.now()),title:b.title.trim().slice(0,300),author:b.author.trim().slice(0,300),category:String(b.category||'').slice(0,100),date:/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')?b.date:'',note:String(b.note||'').slice(0,3000),added:b.added||null,...extra(b)}));if(!normalized.length)throw Error('Keine gültigen Bücher gefunden.');const merge=confirm(normalized.length+' Bücher erkannt.\n\nOK = Neue Bücher ergänzen (ohne Dubletten).\nAbbrechen = Weitere Optionen.');const replace=merge?false:confirm('Soll die bisherige Liste durch die importierte Liste ERSETZT werden?\n\nOK = Ersetzen.\nAbbrechen = Import abbrechen.');if(!merge&&!replace)return;if(replace){books=normalized.map((b,i)=>({...b,id:'import-'+i+'-'+Date.now()}))}else{const keys=new Set(books.map(b=>normalize(b.title)+'|'+normalize(b.author)));for(const b of normalized){const k=normalize(b.title)+'|'+normalize(b.author);if(!keys.has(k)){keys.add(k);books.push({...b,id:'import-'+Date.now()+'-'+Math.random().toString(36).slice(2)})}}}persist();render();showToast('Import erfolgreich: '+books.length+' Bücher in der Liste')}catch(e){alert('Import nicht möglich: '+e.message)}}
-el('book-form').addEventListener('submit',ev=>{ev.preventDefault();const title=el('title').value.trim(),author=el('author').value.trim();if(!title||!author)return;const update={title,author,category:el('category').value,date:el('date').value,note:el('note').value.trim(),...extra({status:el('status').value,rating:el('rating').value,year:el('year').value,pages:el('pages').value,isbn:el('isbn').value,cover:editorCover,topics:cleanTags(el('topics').value),topicsSet:true,summary:el('summary-text').value,keyPoints:el('key-points').value,quotes:el('quotes').value})};if(update.status!=='read')update.date='';if(!update.topics.length&&!el('topics').dataset.explicit){update.topics=suggestedTopics(update);update.topicsSet=!!update.topics.length}if(books.some(b=>b.id!==editId&&normalize(b.title)===normalize(title)&&normalize(b.author)===normalize(author))&&!confirm('Dieses Buch existiert bereits. Trotzdem speichern?'))return;if(editId){const ix=books.findIndex(b=>b.id===editId);if(ix>=0)books[ix]={...books[ix],...update}}else{books.push({id:'new-'+Date.now()+'-'+Math.random().toString(36).slice(2),...update,added:Date.now()})}el('editor').close();persist();render();showToast(editId?'Buch aktualisiert':'Buch hinzugefügt')});
+el('book-form').addEventListener('submit',ev=>{ev.preventDefault();const title=el('title').value.trim(),author=el('author').value.trim();if(!title||!author)return;const update={title,author,category:el('category').value,date:el('date').value,note:el('note').value.trim(),...extra({status:el('status').value,rating:el('rating').value,year:el('year').value,pages:el('pages').value,isbn:el('isbn').value,cover:editorCover,topics:cleanTags(el('topics').value),topicsSet:true,summary:el('summary-text').value,keyPoints:el('key-points').value,connections:books.find(b=>b.id===editId)?.connections||[],quotes:el('quotes').value})};if(update.status!=='read')update.date='';if(!update.topics.length&&!el('topics').dataset.explicit){update.topics=suggestedTopics(update);update.topicsSet=!!update.topics.length}if(books.some(b=>b.id!==editId&&normalize(b.title)===normalize(title)&&normalize(b.author)===normalize(author))&&!confirm('Dieses Buch existiert bereits. Trotzdem speichern?'))return;if(editId){const ix=books.findIndex(b=>b.id===editId);if(ix>=0)books[ix]={...books[ix],...update}}else{books.push({id:'new-'+Date.now()+'-'+Math.random().toString(36).slice(2),...update,added:Date.now()})}el('editor').close();persist();render();showToast(editId?'Buch aktualisiert':'Buch hinzugefügt')});
 
 let catalogTimer,catalogController,catalogVersion=0,lastCatalogRequest=0;
 const catalogCache=new Map();
@@ -311,18 +318,90 @@ function renderDashboard(){const d=el('dashboard-content');d.replaceChildren();c
  function bars(title,items){d.append(node('h3',title));if(!items.length){d.append(node('p','Noch keine Daten.','subtle'));return}const max=items[0].count;for(const x of items.slice(0,12)){const row=node('div',undefined,'barline'),track=node('div',undefined,'bartrack'),fill=node('div',undefined,'barfill');fill.style.width=(x.count/max*100)+'%';track.append(fill);row.append(node('span',x.name),track,node('span',x.count));d.append(row)}}
  bars('Kategorien',counts(read,b=>[b.category||'Ohne Kategorie']));bars('Häufigste Themen',counts(read,topicsFor));bars('Lesejahre (nur datierte Bücher)',counts(read,b=>[b.date?.slice(0,4)]));bars('Autoren',counts(read,b=>[b.author]));d.append(action('Zum Wissensatlas',()=>setView('atlas'),'btn'));
 }
-function renderAtlas(){const out=el('atlas-content');out.replaceChildren();const read=books.filter(b=>b.status==='read'),groups=counts(read,topicsFor);if(!groups.length){out.append(node('p','Noch keine Themen vorhanden. Importiere Bücher oder ergänze Themen im Buchprofil.'));return}if(!groups.some(g=>g.name===activeTopic))activeTopic=groups[0].name;const chips=node('div',undefined,'topics');for(const g of groups){const chip=action(g.name+' · '+g.count,()=>{activeTopic=g.name;renderAtlas()},'topic-button'+(g.name===activeTopic?' active':''));chip.setAttribute('aria-pressed',String(g.name===activeTopic));chips.append(chip)}out.append(chips);
- const group=read.filter(b=>topicsFor(b).some(t=>t.toLocaleLowerCase('de')===activeTopic.toLocaleLowerCase('de')));out.append(node('h3',activeTopic+' · '+group.length+' Bücher'));
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 640 370');svg.setAttribute('class','atlas-map');svg.setAttribute('aria-label','Themennetzwerk: '+activeTopic);svg.setAttribute('role','img');function shape(tag,attrs,txt){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;svg.append(n);return n}
- const positions=group.slice(0,8).map((b,i,arr)=>{const a=(i/arr.length)*Math.PI*2-Math.PI/2;return {b,x:320+Math.cos(a)*232,y:185+Math.sin(a)*135}});
- for(const p of positions)shape('line',{x1:320,y1:185,x2:p.x,y2:p.y,stroke:'#a7b294','stroke-width':2});
- shape('rect',{x:228,y:159,width:184,height:52,rx:13,fill:'#526516'});shape('text',{x:320,y:190,fill:'#fff','text-anchor':'middle','font-size':13,'font-weight':700},activeTopic.length>26?activeTopic.slice(0,25)+'…':activeTopic);
- for(const p of positions){const w=148,h=38;shape('rect',{x:p.x-w/2,y:p.y-h/2,width:w,height:h,rx:8,fill:'#edf1e5',stroke:'#a7b294'});const words=p.b.title.length>21?p.b.title.slice(0,20)+'…':p.b.title;shape('text',{x:p.x,y:p.y+4,'text-anchor':'middle','font-size':11,fill:'#2b322a'},words)}
- out.append(svg,node('p','Netzwerk zeigt bis zu acht Bücher. Alle Treffer und ihre Profile stehen darunter.','subtle'));const list=node('div',undefined,'atlas-list');for(const b of group){list.append(action(b.title+' — '+b.author,()=>openProfile(b.id),'btn'))}out.append(list);
- const related=counts(group,topicsFor).filter(g=>g.name.toLocaleLowerCase('de')!==activeTopic.toLocaleLowerCase('de'));if(related.length){out.append(node('h3','Verwandte Themen'));const links=node('div',undefined,'topics');for(const g of related)links.append(action(g.name+' · '+g.count,()=>{activeTopic=g.name;renderAtlas()},'topic-button'));out.append(links)}
+let atlasMode='connections',atlasA='',atlasB='',recallId='',recallAnswer='',recallReveal=false;
+const atlasQuestions={
+'Demokratie':'Welche institutionellen Sicherungen verhindern, dass Macht monopolisiert wird? Welche Grenzen zeigen die Bücher?',
+'Autoritarismus & Macht':'Wie entsteht Gehorsam: durch Zwang, Überzeugung, Anreize oder organisatorische Routinen?',
+'Nationalsozialismus':'Wie hängen individuelle Verantwortung, institutionelle Strukturen und gesellschaftliche Bedingungen zusammen?',
+'Gesellschaft':'Welche Konflikte sind empirisch belegt, welche werden durch öffentliche Kommunikation verstärkt?',
+'Politik & Zeitgeschichte':'Welche Erklärungsebenen nutzen die Autoren: Personen, Institutionen, Interessen oder historische Bedingungen?',
+'Freiheit & Überwachung':'Wo endet legitimer Schutz, wo beginnt Kontrolle? Welche Formen von Freiheit stehen im Konflikt?',
+'Geschichte':'Welche historischen Kontinuitäten und Brüche lassen sich erkennen, ohne vorschnelle Analogien zu ziehen?',
+'Wissenschaft & Technik':'Wer trägt Verantwortung für die Folgen wissenschaftlichen und technischen Fortschritts?',
+'Wirtschaft & Kapitalismus':'Welche Rolle spielen Anreize, Institutionen, Kapital und individuelle Entscheidungen?',
+'Sport & Ethik':'Welche Zielkonflikte entstehen zwischen Erfolg, Regeln, Integrität und Gesundheit?',
+'Abenteuer & Grenzerfahrungen':'Wie unterscheiden sich Entscheidungen unter Unsicherheit von ihrer späteren Bewertung?',
+'Dystopie':'Welche Mechanismen der Herrschaft macht die Fiktion sichtbar? Wo endet die Übertragbarkeit auf die Realität?',
+'Organisationen':'Welche Handlungen werden durch Mitgliedschaft, formale Regeln und informale Erwartungen ermöglicht?',
+'Identität & Moral':'Wie unterscheiden sich moralisches Urteil, individuelle Verantwortung und der Versuch, Verhalten zu erklären?'
+};
+function atlasBookCard(b){
+ const card=node('div',undefined,'atlas-card'),head=node('div',undefined,'book-meta'),info=node('div');
+ info.append(action(b.title,()=>openProfile(b.id),'book-link'),node('div',b.author,'author'));head.append(coverImage(b.cover,false),info);card.append(head);
+ card.append(node('div','Kernaussagen','atlas-label'),node('p',b.keyPoints||b.summary||'Noch keine Kernaussagen hinterlegt.','profile-block'));
+ return card;
+}
+function atlasPicker(read,selected,onchange,labelText){
+ const wrap=node('div'),label=node('label',labelText,'atlas-label'),select=node('select',undefined,'control');
+ label.append(select);wrap.append(label);for(const b of read){const opt=node('option',b.title+' — '+b.author);opt.value=b.id;select.append(opt)}select.value=selected;select.addEventListener('change',()=>onchange(select.value));return wrap;
+}
+function atlasLinks(read){
+ const links=[],seen=new Set();
+ for(const from of read){for(const c of cleanConnections(from.connections)){
+   const targets=read.filter(b=>b.id!==from.id&&keypointMatches(b,c));if(targets.length!==1)continue;
+   const to=targets[0],key=[from.id,to.id].sort().join('|')+'|'+keypointNorm(c.theme);if(seen.has(key))continue;seen.add(key);links.push({from,to,...c});
+ }}return links;
+}
+function renderAtlas(){
+ const out=el('atlas-content');out.replaceChildren();const read=books.filter(b=>b.status==='read');
+ if(!read.length){out.append(node('p','Importiere oder ergänze zunächst gelesene Bücher.'));return}
+ const tabs=node('div',undefined,'atlas-tabs');
+ for(const [id,label] of [['connections','Wissensverbindungen'],['compare','Bücher vergleichen'],['topics','Themen entdecken'],['recall','Wissen wiederholen']]){
+   const btn=action(label,()=>{atlasMode=id;renderAtlas()},'btn small'+(atlasMode===id?' active':''));btn.setAttribute('aria-pressed',String(atlasMode===id));tabs.append(btn)
+ }out.append(tabs);
+ if(atlasMode==='connections'){
+   const links=atlasLinks(read);out.append(node('p',links.length+' konkrete Querverbindungen zwischen deinen gelesenen Büchern.','subtle'));
+   if(!links.length){out.append(node('p','Importiere die redaktionellen Wissensverbindungen unter Datensicherung & Import. Du kannst Bücher bereits direkt vergleichen oder über Themen entdecken.'));return}
+   const filter=node('select',undefined,'control');const all=node('option','Alle Wissensverbindungen');all.value='';filter.append(all);
+   for(const theme of [...new Set(links.map(l=>l.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'))){const opt=node('option',theme);opt.value=theme;filter.append(opt)}
+   const list=node('div',undefined,'atlas-connections');function show(){list.replaceChildren();for(const link of links.filter(l=>!filter.value||l.theme===filter.value)){
+     const card=node('div',undefined,'atlas-card');card.append(node('div',link.theme||'Querverbindung','atlas-label'),node('h3',link.from.title+' ↔ '+link.to.title),node('p',link.insight,'profile-block'));
+     if(link.question)card.append(node('div','Weiterdenken: '+link.question,'atlas-question'));
+     const actions=node('div',undefined,'atlas-actions');actions.append(action('Bücher vergleichen',()=>{atlasA=link.from.id;atlasB=link.to.id;atlasMode='compare';renderAtlas()}),action(link.from.title,()=>openProfile(link.from.id)),action(link.to.title,()=>openProfile(link.to.id)));card.append(actions);list.append(card)
+   }}filter.addEventListener('change',show);out.append(filter,list);show();return;
+ }
+ if(atlasMode==='compare'){
+   if(!read.some(b=>b.id===atlasA))atlasA=read[0].id;
+   if(!read.some(b=>b.id===atlasB)||atlasB===atlasA)atlasB=read.find(b=>b.id!==atlasA)?.id||atlasA;
+   const left=read.find(b=>b.id===atlasA),right=read.find(b=>b.id===atlasB);
+   if(read.length<2){out.append(node('p','Für einen Vergleich benötigst du mindestens zwei gelesene Bücher.'));return}
+   const picks=node('div',undefined,'atlas-grid');picks.append(atlasPicker(read,atlasA,id=>{atlasA=id;renderAtlas()},'Erstes Buch'),atlasPicker(read,atlasB,id=>{atlasB=id;if(atlasA===id)atlasA=read.find(b=>b.id!==id).id;renderAtlas()},'Zweites Buch'));out.append(picks);
+   const grid=node('div',undefined,'atlas-grid');grid.append(atlasBookCard(left),atlasBookCard(right));out.append(grid);
+   const shared=topicsFor(left).filter(t=>topicsFor(right).some(v=>keypointNorm(v)===keypointNorm(t)));
+   out.append(node('h3','Gemeinsame Themen'),node('p',shared.length?shared.join(' · '):'Keine gemeinsamen Schlagworte. Das schließt inhaltliche Bezüge nicht aus.'));
+   const links=atlasLinks(read).filter(l=>[l.from.id,l.to.id].includes(atlasA)&&[l.from.id,l.to.id].includes(atlasB));
+   for(const l of links){out.append(node('h3',l.theme||'Querverbindung'),node('p',l.insight,'profile-block'));if(l.question)out.append(node('div',l.question,'atlas-question'))}
+   if(!links.length)out.append(node('div','Vergleichsfragen: Welche Aussagen ergänzen sich? Wo widersprechen sich die Perspektiven? Welche unterschiedlichen Belege oder Erklärungsebenen verwenden die Bücher?','atlas-question'));
+   return;
+ }
+ if(atlasMode==='topics'){
+   const groups=counts(read,topicsFor);if(!groups.length){out.append(node('p','Noch keine Themen vorhanden.'));return}
+   if(!groups.some(g=>g.name===activeTopic))activeTopic=groups[0].name;
+   const chips=node('div',undefined,'topics');for(const g of groups){const chip=action(g.name+' · '+g.count,()=>{activeTopic=g.name;renderAtlas()},'topic-button'+(g.name===activeTopic?' active':''));chip.setAttribute('aria-pressed',String(g.name===activeTopic));chips.append(chip)}out.append(chips);
+   const group=read.filter(b=>topicsFor(b).some(t=>keypointNorm(t)===keypointNorm(activeTopic)));out.append(node('h3',activeTopic+' · '+group.length+' Bücher'),node('div',atlasQuestions[activeTopic]||'Welche Erkenntnisse ergeben sich aus diesen Büchern? Wo unterscheiden sich ihre Sichtweisen?','atlas-question'));
+   const grid=node('div',undefined,'atlas-grid');for(const book of group)grid.append(atlasBookCard(book));out.append(grid);
+   const related=counts(group,topicsFor).filter(g=>keypointNorm(g.name)!==keypointNorm(activeTopic));if(related.length){out.append(node('h3','Verwandte Themen'));const chips2=node('div',undefined,'topics');for(const g of related)chips2.append(action(g.name+' · '+g.count,()=>{activeTopic=g.name;renderAtlas()},'topic-button'));out.append(chips2)}return;
+ }
+ const available=read.filter(b=>b.keyPoints.trim()||b.summary.trim());
+ if(!available.length){out.append(node('p','Ergänze zuerst Kernaussagen oder Zusammenfassungen.'));return}
+ if(!available.some(b=>b.id===recallId)){recallId=available[0].id;recallAnswer='';recallReveal=false}
+ const book=available.find(b=>b.id===recallId);const card=node('div',undefined,'atlas-card atlas-recall');
+ card.append(atlasPicker(available,recallId,id=>{recallId=id;recallAnswer='';recallReveal=false;renderAtlas()},'Buch wiederholen'),node('h3','Was sind die zentralen Aussagen dieses Buches?'),node('p','Erinnere dich zunächst ohne nachzulesen. Vergleiche anschließend deine Antwort mit den hinterlegten Kernaussagen.','subtle'));
+ const input=node('textarea');input.placeholder='Deine Erinnerung in eigenen Worten …';input.value=recallAnswer;input.setAttribute('aria-label','Eigene Erinnerung');input.addEventListener('input',()=>{recallAnswer=input.value});card.append(input);
+ const controls=node('div',undefined,'atlas-actions');controls.append(action(recallReveal?'Antwort ausblenden':'Kernaussagen aufdecken',()=>{recallReveal=!recallReveal;renderAtlas()},'btn primary small'),action('Nächstes Buch',()=>{recallId=available[(available.findIndex(b=>b.id===recallId)+1)%available.length].id;recallAnswer='';recallReveal=false;renderAtlas()}));card.append(controls);if(recallReveal)card.append(node('p',book.keyPoints||book.summary,'profile-block'),node('p','Selbsteinschätzung: Welche Punkte hattest du vergessen?','subtle'));out.append(card);
 }
 function openProfile(id){const b=books.find(x=>x.id===id);if(!b)return;profileId=id;const d=el('profile-content');d.replaceChildren();const main=node('div',undefined,'book-meta');main.append(coverImage(b.cover,true));const info=node('div');const h=node('h2',b.title,'profile-title');h.id='profile-heading';info.append(h,node('div',b.author),node('p',[b.category,b.year||'',b.pages?b.pages+' Seiten':'',b.isbn?'ISBN '+b.isbn:'',b.date?fmtDate(b.date):'',b.status==='wish'?'Leseliste':b.status==='reading'?'In Arbeit':'Gelesen'].filter(Boolean).join(' · '),'subtle'));if(b.rating)info.append(node('div','★'.repeat(b.rating)+'☆'.repeat(5-b.rating),'rating'));main.append(info);d.append(main);
- const topics=topicsFor(b);if(topics.length){const chips=node('div',undefined,'topics');for(const t of topics)chips.append(action(t,()=>{el('profile-dialog').close();activeTopic=t;setView('atlas')},'topic-button'));d.append(chips)}
+ const topics=topicsFor(b);if(topics.length){const chips=node('div',undefined,'topics');for(const t of topics)chips.append(action(t,()=>{el('profile-dialog').close();activeTopic=t;atlasMode='topics';setView('atlas')},'topic-button'));d.append(chips)}
  for(const [title,value] of [['Kernaussagen',b.keyPoints],['Meine Zusammenfassung',b.summary],['Meine Gedanken',b.note],['Zitate / Textstellen',b.quotes]]){d.append(node('h3',title),node('p',value||'Noch kein Eintrag.','profile-block'))}
  const norm=new Set(topics.map(t=>t.toLocaleLowerCase('de')));const similar=books.filter(x=>x.id!==id&&x.status==='read').map(x=>({b:x,n:topicsFor(x).filter(t=>norm.has(t.toLocaleLowerCase('de'))).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);if(similar.length){d.append(node('h3','Thematisch verwandte Bücher'));const list=node('div',undefined,'atlas-list');for(const x of similar.slice(0,8))list.append(action(x.b.title+' · '+x.n+' gemeinsame Themen',()=>openProfile(x.b.id),'btn'));d.append(list)}
  if(!el('profile-dialog').open)el('profile-dialog').showModal();el('profile-dialog').scrollTop=0;
